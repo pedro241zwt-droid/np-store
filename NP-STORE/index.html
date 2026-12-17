@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NP Store | Cuidados Automotivos</title>
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="#" class="logo" onclick="showPage('inicio')">NP<span>STORE</span></a>
+
+    <nav>
+      <button onclick="showPage('inicio')" class="nav-link active" id="nav-inicio">Início</button>
+      <button onclick="showPage('carrinho')" class="nav-link" id="nav-carrinho">
+        Carrinho <span id="cart-count">0</span>
+      </button>
+      <button onclick="showPage('entrega')" class="nav-link" id="nav-entrega">Entrega</button>
+      <button onclick="showPage('pagamento')" class="nav-link" id="nav-pagamento">Pagamento</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="page-inicio" class="page active">
+      <section class="hero">
+        <div class="hero-content">
+          <span class="tag">NP STORE</span>
+          <h1>Seu carro merece<br><span>o melhor cuidado.</span></h1>
+          <p>
+            Produtos selecionados para limpeza, conservação
+            e cuidado automotivo.
+          </p>
+          <button class="primary-button"
+            onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+            Explorar produtos
+          </button>
+        </div>
+      </section>
+
+      <section class="catalog" id="catalogo">
+        <div class="section-heading">
+          <div>
+            <span class="tag">NOSSO CATÁLOGO</span>
+            <h2>Produtos selecionados</h2>
+            <p>Encontre os acessórios ideais para cuidar do seu veículo.</p>
+          </div>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+      </section>
+    </section>
+
+    <section id="page-carrinho" class="page inner-page">
+      <div class="page-heading">
+        <span class="tag">SEUS PRODUTOS</span>
+        <h1>Meu carrinho</h1>
+        <p>Confira os produtos que você escolheu.</p>
+      </div>
+
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items"></div>
+
+        <aside class="summary">
+          <h2>Resumo do pedido</h2>
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">R$ 0,00</strong>
+          </div>
+          <div class="summary-line">
+            <span>Entrega</span>
+            <strong>A combinar</strong>
+          </div>
+          <div class="summary-total">
+            <span>Total</span>
+            <strong id="cart-total">R$ 0,00</strong>
+          </div>
+          <button class="primary-button full-button" onclick="showPage('entrega')">
+            Continuar
+          </button>
+          <button class="secondary-button full-button" onclick="showPage('inicio')">
+            Continuar comprando
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-entrega" class="page inner-page">
+      <div class="page-heading">
+        <span class="tag">FINALIZAÇÃO</span>
+        <h1>Informações de entrega</h1>
+        <p>Preencha os dados para solicitar seu pedido.</p>
+      </div>
+
+      <div class="delivery-layout">
+        <form id="delivery-form" class="delivery-form">
+          <h2>Dados pessoais</h2>
+
+          <label for="customer-name">Nome completo</label>
+          <input id="customer-name" type="text" required placeholder="Seu nome">
+
+          <label for="customer-phone">Telefone</label>
+          <input id="customer-phone" type="tel" required placeholder="(11) 99999-9999">
+
+          <h2>Endereço</h2>
+
+          <label for="cep">CEP</label>
+          <div class="cep-row">
+            <input id="cep" type="text" maxlength="9" required placeholder="00000-000">
+            <button type="button" class="secondary-button" onclick="searchCEP()">Buscar</button>
+          </div>
+
+          <label for="street">Rua</label>
+          <input id="street" type="text" required placeholder="Nome da rua">
+
+          <div class="form-row">
+            <div>
+              <label for="number">Número</label>
+              <input id="number" type="text" required placeholder="Número">
+            </div>
+            <div>
+              <label for="complement">Complemento</label>
+              <input id="complement" type="text" placeholder="Opcional">
+            </div>
+          </div>
+
+          <label for="neighborhood">Bairro</label>
+          <input id="neighborhood" type="text" required placeholder="Seu bairro">
+
+          <div class="form-row">
+            <div>
+              <label for="city">Cidade</label>
+              <input id="city" type="text" required placeholder="Cidade">
+            </div>
+            <div>
+              <label for="state">Estado</label>
+              <input id="state" type="text" required placeholder="UF" maxlength="2">
+            </div>
+          </div>
+
+          <p class="delivery-note">
+            No momento, as entregas estão disponíveis para endereços
+            na cidade de São Paulo/SP.
+          </p>
+
+          <button type="submit" class="primary-button full-button">
+            Continuar para pagamento
+          </button>
+        </form>
+
+        <aside class="summary">
+          <h2>Seu pedido</h2>
+          <div id="delivery-summary"></div>
+          <div class="summary-total">
+            <span>Total dos produtos</span>
+            <strong id="delivery-total">R$ 0,00</strong>
+          </div>
+          <p class="small-note">
+            O valor da entrega será combinado após a solicitação.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-pagamento" class="page inner-page">
+      <div class="page-heading">
+        <span class="tag">ÚLTIMA ETAPA</span>
+        <h1>Pagamento</h1>
+        <p>Finalize sua compra com praticidade e segurança.</p>
+      </div>
+
+      <div class="payment-layout">
+        <div class="payment-card">
+          <div class="pix-icon">PIX</div>
+
+          <h2>Pagamento via Pix</h2>
+          <p>
+            Pague sua compra utilizando o Pix.
+            O pagamento será processado por uma plataforma segura.
+          </p>
+
+          <div class="pix-placeholder">
+            <span class="pix-symbol">⌁</span>
+            <strong>QR Code Pix</strong>
+            <small>Disponível após a integração do pagamento</small>
+          </div>
+
+          <div class="pix-copy">
+            <label for="pix-code">Código Pix Copia e Cola</label>
+            <input
+              id="pix-code"
+              type="text"
+              placeholder="O código será gerado após a integração"
+              disabled
+            >
+          </div>
+
+          <button class="primary-button full-button" disabled>
+            Aguardando integração Pix
+          </button>
+
+          <p class="secure-note">
+            <span>✓</span> Pagamento com confirmação automática após a integração.
+          </p>
+        </div>
+
+        <aside class="summary">
+          <h2>Resumo da compra</h2>
+          <div id="payment-summary"></div>
+
+          <div class="summary-total">
+            <span>Total dos produtos</span>
+            <strong id="payment-total">R$ 0,00</strong>
+          </div>
+
+          <p class="small-note">
+            A entrega será combinada separadamente.
+          </p>
+
+          <button class="secondary-button full-button" onclick="showPage('entrega')">
+            Voltar para entrega
+          </button>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <a href="#" class="logo">NP<span>STORE</span></a>
+    <p>Produtos selecionados para cuidar do seu carro.</p>
+    <small>© 2026 NP Store. Todos os direitos reservados.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
